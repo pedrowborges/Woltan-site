@@ -68,7 +68,8 @@ img { display: block; }
 .quad .shot img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 5%); }
 
 .bit { background: linear-gradient(#d6ebff, #fbeef4 60%, #fbf3ea); color: #4a3f5c; }
-.bit h2 { font-size: clamp(56px, 6.4vw, 96px); line-height: .75; }
+/* the original logo, same colours and shadow as on bitotchi.com */
+.bit h2 { font-size: clamp(56px, 6.4vw, 96px); line-height: .75; color: #e2709f; text-shadow: .035em .035em 0 #ffd6e7; letter-spacing: .02em; }
 .bit .btn { background: #4a3f5c; color: #fff; }
 .bit .btn:hover { background: #a83a6c; }
 /* light phone, as on bitotchi.com; its top lines up with the Quadcrush phone */
