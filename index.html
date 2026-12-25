@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ededed">
 <link rel="canonical" href="https://woltanstudio.com/">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -60,7 +60,18 @@
 
 <footer>
   <p>© 2026 Woltan Studio</p>
+  <button type="button" class="info" popovertarget="company" data-pt="Dados da empresa">Company info</button>
 </footer>
+
+<div class="company" id="company" popover role="dialog" aria-labelledby="companyTitle">
+  <h2 id="companyTitle" data-pt="Dados da empresa">Company info</h2>
+  <dl>
+    <dt data-pt="Estúdio">Studio</dt><dd>Woltan Studio</dd>
+    <dt data-pt="Razão social">Legal name</dt><dd>W. BORGES DESIGN LTDA</dd>
+    <dt data-pt="Contato">Contact</dt><dd><a href="mailto:woltanstudio@gmail.com">woltanstudio@gmail.com</a></dd>
+  </dl>
+  <button type="button" class="btn" popovertarget="company" popovertargetaction="hide" data-pt="Fechar">Close</button>
+</div>
 
 <script src="site.js"></script>
 <script src="motion.js?v=5"></script>
