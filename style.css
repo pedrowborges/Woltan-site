@@ -1,0 +1,98 @@
+@font-face { font-family: "Jersey 10"; src: url(fonts/Jersey10-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Jersey 15"; src: url(fonts/Jersey15-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Press Start 2P"; src: url(fonts/PressStart2P-Regular.ttf); font-display: swap; }
+
+/* background, text and yellow are the ones on woltanstudio.itch.io */
+:root { --bg: #ededed; --ink: #222; --soft: #595959; --yellow: #ffd24d; --side: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 24px/1.3 "Jersey 15", sans-serif; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: "Jersey 10", sans-serif; font-weight: 400; line-height: .9; text-wrap: balance; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 4px solid #ff3d9a; outline-offset: 4px; }
+
+/* animated squares behind the light areas (dither.js) */
+.back { position: fixed; inset: 0; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; }
+.back canvas { display: block; image-rendering: pixelated; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px var(--side); }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 28px; line-height: 1; text-decoration: none; white-space: nowrap; }
+.top nav { display: flex; align-items: center; gap: 28px; }
+.top nav a { text-decoration: none; padding: 10px 0; }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lang { display: flex; }
+.lang button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.hero {
+  display: grid; grid-template-columns: 1fr minmax(0, 46%); column-gap: 5vw; align-content: center;
+  min-height: min(76vh, 720px); padding: 24px var(--side) 72px;
+}
+.hero h1 { font-size: clamp(64px, 10vw, 156px); align-self: center; }
+.mark { grid-column: 2; align-self: center; width: 100%; height: auto; }
+
+/* the symbol follows the mouse a little; its squares move more, all together (motion.js sets --mx, --my) */
+.mark { overflow: visible; translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -6px); }
+.square {
+  transform-box: fill-box; transform-origin: center;
+  translate: calc(var(--mx, 0) * 26px) calc(var(--my, 0) * 26px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-fade] { opacity: 0; transform: translateY(24px); transition: opacity .8s ease-out, transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .js [data-fade].in { opacity: 1; transform: none; }
+  .js .shot[data-fade] { transition-delay: .15s; }
+  /* reveal: each square grows out of its inner neighbour, from the yellow one to the tips (--order, from motion.js) */
+  .js .square { opacity: 0; }
+  .js .in .square { opacity: 1; animation: reveal .6s cubic-bezier(.3, 1.5, .5, 1) calc(.4s + var(--order) * .12s) backwards; }
+  @keyframes reveal { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } 40% { opacity: 1; } }
+}
+
+.games { display: grid; grid-template-columns: 1fr 1fr; }
+.game { display: flex; flex-direction: column; overflow: hidden; }
+.game .text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 72px var(--side) 48px; }
+.game .text > p:first-of-type { max-width: 23em; margin-top: 24px; }
+.plat { margin: 12px 0 28px; opacity: .72; }
+.btn { margin-top: auto; display: inline-block; padding: 14px 24px; font-size: 26px; line-height: 1; text-decoration: none; }
+.shot { aspect-ratio: 1080 / 1070; max-height: 860px; width: 100%; overflow: hidden; container-type: inline-size; }
+
+.quad { background: #000; color: #fff; }
+.quad h2 { font: 400 clamp(26px, 3vw, 46px)/1.3 "Press Start 2P", monospace; }
+.quad h2 i { font-style: normal; }
+.quad h2 i:nth-child(1) { color: #ff4fd8; } .quad h2 i:nth-child(2) { color: #ff2e2e; } .quad h2 i:nth-child(3) { color: #ffcc00; }
+.quad h2 i:nth-child(4) { color: #00c8ff; } .quad h2 i:nth-child(5) { color: #4dff5a; }
+.quad .btn { background: #ffcc00; color: #000; }
+.quad .btn:hover { background: #fff; }
+.quad .shot img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 5%); }
+
+.bit { background: linear-gradient(#d6ebff, #fbeef4 60%, #fbf3ea); color: #4a3f5c; }
+.bit h2 { font-size: clamp(56px, 6.4vw, 96px); line-height: .75; }
+.bit .btn { background: #4a3f5c; color: #fff; }
+.bit .btn:hover { background: #a83a6c; }
+/* light phone, as on bitotchi.com; its top lines up with the Quadcrush phone */
+.phone { position: relative; width: 62cqw; margin: 6cqw auto 0; padding: 2cqw; border-radius: 9.4cqw; background: #fff; box-shadow: 0 0 0 .9cqw #e0d3ee; }
+.phone::before { content: ""; position: absolute; top: 4cqw; left: 50%; width: 19cqw; height: 5.4cqw; margin-left: -9.5cqw; border-radius: 3cqw; background: #4a3f5c; }
+.phone img { width: 100%; height: auto; border-radius: 7.6cqw; }
+
+.contact { background: var(--yellow); color: var(--ink); padding: 88px var(--side); }
+.contact h2 { font-size: clamp(52px, 6vw, 88px); }
+.mail { display: inline-block; margin: 20px 0 24px; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.mail:hover, .contact p a:hover { background: var(--ink); color: var(--yellow); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 32px var(--side); color: var(--soft); }
+
+@media (max-width: 760px) {
+  body { font-size: 22px; }
+  .top { padding-block: 12px; }
+  .top nav { gap: 0; }
+  .top nav > a { display: none; }
+  .brand { font-size: 26px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 24px 64px; }
+  .mark { grid-column: 1; grid-row: 1; width: min(76%, 320px); margin-bottom: 40px; }
+  .games { grid-template-columns: 1fr; }
+  .game .text { padding-block: 56px 40px; }
+  .quad h2 { font-size: clamp(24px, 8vw, 40px); }
+  .contact { padding-block: 64px; }
+}
