@@ -3,7 +3,9 @@
 @font-face { font-family: "Press Start 2P"; src: url(fonts/PressStart2P-Regular.ttf); font-display: swap; }
 
 /* background, text and yellow are the ones on woltanstudio.itch.io */
-:root { --bg: #ededed; --ink: #222; --soft: #595959; --yellow: #ffd24d; --side: clamp(20px, 5vw, 72px); }
+:root { --bg: #ededed; --ink: #222; --soft: #595959; --yellow: #ffd24d; --pad: clamp(20px, 5vw, 72px);
+  /* the content stops at 1280px and stays centered; the colours still reach the edges */
+  --side: max(var(--pad), (100% - 1280px) / 2); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); }
 body { margin: 0; color: var(--ink); font: 24px/1.3 "Jersey 15", sans-serif; }
@@ -27,7 +29,7 @@ img { display: block; }
 .lang button[aria-pressed="true"] { background: var(--yellow); color: #000; }
 
 .hero {
-  display: grid; grid-template-columns: 1fr minmax(0, 46%); column-gap: 5vw; align-content: center;
+  display: grid; grid-template-columns: 1fr minmax(0, 46%); column-gap: var(--pad); align-content: center;
   min-height: min(76vh, 720px); padding: 24px var(--side) 72px;
 }
 .hero h1 { font-size: clamp(64px, 10vw, 156px); align-self: center; }
@@ -52,11 +54,16 @@ img { display: block; }
 
 .games { display: grid; grid-template-columns: 1fr 1fr; }
 .game { display: flex; flex-direction: column; overflow: hidden; }
-.game .text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 72px var(--side) 48px; }
+.game .text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 72px var(--pad) 48px; }
 .game .text > p:first-of-type { max-width: 23em; margin-top: 24px; }
 .plat { margin: 12px 0 28px; opacity: .72; }
 .btn { margin-top: auto; display: inline-block; padding: 14px 24px; font-size: 26px; line-height: 1; text-decoration: none; }
 .shot { aspect-ratio: 1080 / 1070; max-height: 860px; width: 100%; overflow: hidden; container-type: inline-size; }
+
+.game > * { width: 100%; max-width: 640px; }
+.quad > * { margin-left: auto; }
+.quad .text { padding-left: 0; }
+@media (max-width: 1423px) { .game > * { max-width: none; } .quad .text { padding-left: var(--pad); } }
 
 .quad { background: #000; color: #fff; }
 .quad h2 { font: 400 clamp(26px, 3vw, 46px)/1.3 "Press Start 2P", monospace; }
@@ -66,6 +73,8 @@ img { display: block; }
 .quad .btn { background: #ffcc00; color: #000; }
 .quad .btn:hover { background: #fff; }
 .quad .shot img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 5%); }
+/* on wide screens the glow around the phone fades into the black instead of ending in a straight line */
+@media (min-width: 1424px) { .quad .shot { mask-image: linear-gradient(90deg, transparent, #000 7%); } }
 
 .bit { background: linear-gradient(#d6ebff, #fbeef4 60%, #fbf3ea); color: #4a3f5c; }
 /* the original logo, same colours and shadow as on bitotchi.com */
