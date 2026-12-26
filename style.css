@@ -71,7 +71,7 @@ img { display: block; }
 .shot { aspect-ratio: 5 / 4; width: 100%; overflow: hidden; container-type: inline-size; }
 
 .quad { background: #000; color: #fff; }
-.quad h2 { font: 400 clamp(26px, 3vw, 46px)/1.3 "Press Start 2P", monospace; }
+.quad h2 { font: 400 clamp(26px, 3vw, 46px)/1.3 "Press Start 2P", monospace; text-shadow: .09em .09em 0 #3a3a40; }
 .quad h2 i { font-style: normal; }
 .quad h2 i:nth-child(1) { color: #ff4fd8; } .quad h2 i:nth-child(2) { color: #ff2e2e; } .quad h2 i:nth-child(3) { color: #ffcc00; }
 .quad h2 i:nth-child(4) { color: #00c8ff; } .quad h2 i:nth-child(5) { color: #4dff5a; }
