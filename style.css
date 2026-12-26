@@ -111,8 +111,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .top nav { gap: 0; }
   .top nav > a { display: none; }
   .brand { font-size: 26px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 24px 64px; }
-  .mark { grid-column: 1; grid-row: 1; width: min(76%, 320px); margin-bottom: 40px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 72px 64px; }
+  .mark { display: none; }
   .intro p { margin-top: 24px; }
   .games { grid-template-columns: 1fr; gap: 20px; padding-bottom: 64px; }
   .game .text { padding: 36px 28px 32px; }
