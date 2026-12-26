@@ -37,6 +37,10 @@ img { display: block; }
 .intro { align-self: center; }
 .hero h1 { font-size: clamp(64px, 9.4vw, 136px); }
 .intro p { max-width: 20em; margin-top: 32px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; }
+.social { display: flex; gap: 12px; margin-top: 32px; }
+.social a { display: grid; place-items: center; width: 56px; height: 56px; background: var(--ink); color: #fff; }
+.social a[href]:hover { background: var(--yellow); color: #000; }
+.social svg { fill: currentColor; }
 .flag { display: inline-block; height: .72em; width: auto; vertical-align: -.04em; }
 .mark { grid-column: 2; align-self: center; width: 100%; height: auto; }
 
@@ -89,6 +93,11 @@ img { display: block; }
 .contact h2 { font-size: clamp(52px, 6vw, 88px); }
 .mail { display: inline-block; margin: 20px 0 24px; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .mail:hover, .contact p a:hover { background: var(--ink); color: var(--yellow); }
+/* the social buttons sit at the right of the e-mail; below the text on phones */
+.contact { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+.contact > * { grid-column: 1; justify-self: start; }
+.contact .social { grid-area: 2 / 2; align-self: center; margin: 0 0 4px; }
+.contact .social a[href]:hover { background: #fff; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 32px var(--side); color: var(--soft); }
 
@@ -114,10 +123,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 72px 64px; }
   .mark { display: none; }
   .intro p { margin-top: 24px; }
+  .social { margin-top: 24px; }
   .games { grid-template-columns: 1fr; gap: 20px; padding-bottom: 64px; }
   .game .text { padding: 36px 28px 32px; }
   .quad h2 { font-size: clamp(24px, 8vw, 40px); }
-  .contact { padding-block: 64px; }
+  .contact { display: block; padding-block: 64px; }
+  .contact .social { margin: 32px 0 0; }
   .company { padding: 28px 24px; }
   .company h2 { font-size: 40px; }
   .company dd { font-size: 25px; }
