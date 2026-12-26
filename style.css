@@ -30,9 +30,12 @@ img { display: block; }
 
 .hero {
   display: grid; grid-template-columns: 1fr minmax(0, 46%); column-gap: var(--pad); align-content: center;
-  min-height: min(76vh, 720px); padding: 24px var(--side) 72px;
+  min-height: min(68vh, 640px); padding: 24px var(--side) 72px;
 }
-.hero h1 { font-size: clamp(64px, 10vw, 156px); align-self: center; }
+.intro { align-self: center; }
+.hero h1 { font-size: clamp(64px, 9.4vw, 136px); }
+.intro p { max-width: 20em; margin-top: 32px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; }
+.flag { display: inline-block; height: .72em; width: auto; vertical-align: -.04em; }
 .mark { grid-column: 2; align-self: center; width: 100%; height: auto; }
 
 /* the symbol follows the mouse a little; its squares move more, all together (motion.js sets --mx, --my) */
@@ -52,18 +55,13 @@ img { display: block; }
   @keyframes reveal { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } 40% { opacity: 1; } }
 }
 
-.games { display: grid; grid-template-columns: 1fr 1fr; }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 var(--side) 96px; }
 .game { display: flex; flex-direction: column; overflow: hidden; }
-.game .text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 72px var(--pad) 48px; }
+.game .text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 48px 48px 40px; }
 .game .text > p:first-of-type { max-width: 23em; margin-top: 24px; }
 .plat { margin: 12px 0 28px; opacity: .72; }
 .btn { margin-top: auto; display: inline-block; padding: 14px 24px; font-size: 26px; line-height: 1; text-decoration: none; }
-.shot { aspect-ratio: 1080 / 1070; max-height: 860px; width: 100%; overflow: hidden; container-type: inline-size; }
-
-.game > * { width: 100%; max-width: 640px; }
-.quad > * { margin-left: auto; }
-.quad .text { padding-left: 0; }
-@media (max-width: 1423px) { .game > * { max-width: none; } .quad .text { padding-left: var(--pad); } }
+.shot { aspect-ratio: 5 / 4; width: 100%; overflow: hidden; container-type: inline-size; }
 
 .quad { background: #000; color: #fff; }
 .quad h2 { font: 400 clamp(26px, 3vw, 46px)/1.3 "Press Start 2P", monospace; }
@@ -73,8 +71,6 @@ img { display: block; }
 .quad .btn { background: #ffcc00; color: #000; }
 .quad .btn:hover { background: #fff; }
 .quad .shot img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 5%); }
-/* on wide screens the glow around the phone fades into the black instead of ending in a straight line */
-@media (min-width: 1424px) { .quad .shot { mask-image: linear-gradient(90deg, transparent, #000 7%); } }
 
 .bit { background: linear-gradient(#d6ebff, #fbeef4 60%, #fbf3ea); color: #4a3f5c; }
 /* the original logo, same colours and shadow as on bitotchi.com */
@@ -114,8 +110,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .brand { font-size: 26px; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 24px 64px; }
   .mark { grid-column: 1; grid-row: 1; width: min(76%, 320px); margin-bottom: 40px; }
-  .games { grid-template-columns: 1fr; }
-  .game .text { padding-block: 56px 40px; }
+  .intro p { margin-top: 24px; }
+  .games { grid-template-columns: 1fr; gap: 20px; padding-bottom: 64px; }
+  .game .text { padding: 36px 28px 32px; }
   .quad h2 { font-size: clamp(24px, 8vw, 40px); }
   .contact { padding-block: 64px; }
   .company { padding: 28px 24px; }
